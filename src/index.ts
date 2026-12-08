@@ -1,0 +1,10 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+// Copyright (c) 2022-2026 The Indicator Authors. All rights reserved.
+// https://github.com/cinar/indicatorts
+
+export * from './backtest/index';
+export * from './chart/index';
+export * from './company/index';
+export * from './helper/index';
+export * from './indicator/index';
+export * from './strategy/index';

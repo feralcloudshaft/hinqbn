@@ -1,0 +1,74 @@
+{
+  "name": "indicatorts",
+  "version": "2.6.2",
+  "description": "Stock technical indicators and strategies in TypeScript for browser and server programs.",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
+  "files": [
+    "/dist"
+  ],
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && npm run build-esm && npm run build-cjs && npm run build-types",
+    "build-esm": "esbuild src/index.ts --bundle --outdir=dist/esm --platform=browser --format=esm --minify --sourcemap",
+    "build-cjs": "esbuild src/index.ts --bundle --outdir=dist/cjs --platform=node --format=cjs --minify --sourcemap",
+    "build-types": "tsc -p tsconfig.build.json --emitDeclarationOnly --declaration --outDir dist/types",
+    "lint": "eslint .",
+    "docs": "node scripts/docs.mjs && prettier --write \"src/indicator/*/README.md\" \"examples/*/README.md\"",
+    "fix": "prettier --ignore-path .gitignore --write . ; eslint --fix .",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cinar/indicatorts.git"
+  },
+  "keywords": [
+    "analysis",
+    "bollinger-bands",
+    "finance",
+    "financial-instruments",
+    "ichimoku",
+    "indicators",
+    "macd",
+    "quant",
+    "quantative-finance",
+    "quantative-trading",
+    "stock-analysis",
+    "stock-market",
+    "strategies",
+    "technical",
+    "technical-analysis",
+    "technical-analysis-indicators",
+    "technical-analysis-library",
+    "trading-algorithms",
+    "trading-strategies",
+    "yahoo-finance"
+  ],
+  "author": "The Indicator Authors",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/cinar/indicatorts/issues"
+  },
+  "homepage": "https://github.com/cinar/indicatorts#readme",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.2",
+    "@vitest/coverage-v8": "^5.1.0",
+    "esbuild": "^0.28.1",
+    "eslint": "^10.10.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.12.0",
+    "prettier": "^3.2.5",
+    "tsdoc-markdown": "^1.5.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "glob": "^14.0.4",
+    "minimatch": "^11.0.5"
+  }
+}
